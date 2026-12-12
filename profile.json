@@ -81,7 +81,7 @@
       "highlights": [
         "Owned the workflow and pipeline of an AI workflow automation system in production since October 2026 (n8n, a Hermes agent, LangGraph): a Jira poller triggers it, email-thread context feeds a rule-based decision engine, and Slack alerts the owner. Added guardrails and a decision directory, built from users' responses to the prototype and from business rules.",
         "Built the LangGraph orchestration layer: workflows that extract requirements from university emails, documents and web pages, with evidence from the source.",
-        "Optimised the application automation once it went into production in May 2026: moved it to AWS, which ended the bot stalls; extended the pipeline to take new kinds of data without code changes; and brought a submission to about 5 minutes of bot time, against about 30 by hand. 4,300+ submissions to 70+ portals; about 94% of runs succeed."
+        "Optimised the application automation once it went into production in May 2026: moved it to AWS, which ended the bot stalls; extended the pipeline to take new kinds of data without code changes; and brought a submission to about 5 minutes of bot time, against about 30 by hand. 4,300+ submissions to 120+ portals; about 94% of runs succeed."
       ]
     },
     {
@@ -91,7 +91,7 @@
       "start": "2024-11",
       "end": "2026-05",
       "highlights": [
-        "Built the config-driven Playwright application engine, its pipeline logic and the university-specific configurations (70+ portals today), and split the project into three containers so one failing feature can't take the whole system down. Prototype released March 2026.",
+        "Built the config-driven Playwright application engine, its pipeline logic and the university-specific configurations (120+ portals today), and split the project into three containers so one failing feature can't take the whole system down. Prototype released March 2026.",
         "Built 25+ modular ETL pipelines that normalise heterogeneous external data into one internal format, and wrote university-portal automation and scraping scripts in TypeScript and Node.js (Express, NestJS), used in production.",
         "Built a real-time OTP event service on GCP Pub/Sub with webhooks, acknowledgement, duplicate detection and timeout handling, so emailed login codes stopped blocking the earlier automation."
       ]
@@ -149,7 +149,7 @@
         "4,300+ submissions in total since the first release in March 2026 (not per day)",
         "~94% of runs succeed: successful / (successful + failed), user-stopped runs excluded",
         "~5 minutes of bot time per submission vs ~30 by hand (human pauses excluded)",
-        "70+ university portals",
+        "120+ university portals",
         "A person approves each final submit"
       ]
     },
