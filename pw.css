@@ -340,6 +340,7 @@ html:not(.js) .js-only { display: none !important; }
 .pill.prod { background: var(--marker-soft); color: var(--ink); }
 .pill.build { background: var(--paper); color: var(--graphite); border: 1px solid var(--rule); }
 .pill.tool { color: var(--graphite); }
+.pill.learn { color: var(--signal-deep); border: 1px dashed var(--rule); }
 
 /* ---------- 03 case studies ---------- */
 .cs-ctl { margin-left: auto; display: inline-flex; gap: 8px; align-items: center; }
@@ -350,6 +351,7 @@ html:not(.js) .js-only { display: none !important; }
 .case { position: absolute; top: 34px; left: calc(50% - 270px + var(--off, 0) * var(--spread)); width: 540px; height: 390px; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px; transform: perspective(1400px) rotateY(calc(var(--off, 0) * -24deg)) scale(var(--sc, 1)); opacity: var(--op, 1); z-index: var(--z, 3); box-shadow: 0 30px 60px -40px rgba(23, 21, 15, .5); }
 .cases > .case:nth-child(2) { --off: 1; --sc: .82; --op: .55; --z: 2; }
 .cases > .case:nth-child(3) { --off: -1; --sc: .82; --op: .55; --z: 2; }
+.cases > .case:nth-child(n+4) { --off: 0; --sc: .7; --op: 0; --z: 0; }
 @media (prefers-reduced-motion: no-preference) { .case { transition: transform .55s var(--ease), left .55s var(--ease), opacity .4s; } }
 .case-k { margin: 0; display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--graphite); }
 .case h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 34px; line-height: 1.02; letter-spacing: -.02em; }

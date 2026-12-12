@@ -1,7 +1,7 @@
 {
   "name": "Sudharsan V S",
   "headline": "AI engineer building RAG pipelines, LLM agents and their evaluations",
-  "current_title": "Data Engineer, Edvoy (designed its production AI workflow system and the initial architecture of its application automation)",
+  "current_title": "Data Engineer, Edvoy (owns the workflow and pipeline of its production LLM workflow system, and the application engine behind 4,300+ submissions)",
   "capabilities": {
     "rag_pipelines": [
       "chunking benchmarks",
@@ -17,8 +17,8 @@
       "n8n",
       "Hermes",
       "state machines",
-      "human-in-the-loop approval",
-      "decision rules"
+      "rule-based decision engines",
+      "human review and approval gates"
     ],
     "evaluation": [
       "hit@k",
@@ -40,7 +40,9 @@
     "production_backend": [
       "Python",
       "async FastAPI",
-      "RabbitMQ",
+      "TypeScript",
+      "Node.js (Express, NestJS)",
+      "Playwright",
       "GCP Pub/Sub",
       "idempotency",
       "retries",
@@ -53,14 +55,16 @@
       "OpenAI API",
       "NVIDIA NIM",
       "Gemini API",
+      "Cohere Rerank",
       "prompt caching",
+      "per-task reasoning control",
       "timeouts and fallbacks"
     ]
   },
   "location": "Chennai, India",
   "url": "https://sudharsan2816.github.io/",
   "photo": "https://sudharsan2816.github.io/img/portrait.webp",
-  "updated": "2026-11",
+  "updated": "2026-12",
   "contact": {
     "email": "vssudhan2003@gmail.com",
     "github": "https://github.com/Sudharsan2816",
@@ -75,8 +79,9 @@
       "end": null,
       "note": "promoted",
       "highlights": [
-        "Designed the architecture of an AI-assisted workflow automation system (n8n + Hermes + LangGraph) and built its workflow and pipeline; in production since October 2026: Jira-triggered, RAG over email threads, Slack alerts, and a decision directory with guardrails. Colleagues built some of its components.",
-        "Optimised the application automation once it went into production in May 2026: moved it to AWS, which ended the bot stalls; extended the pipeline to take new kinds of data without code changes; and brought a submission to about 5 minutes of bot time, against about 30 by hand. 3,400+ submissions to 70+ portals; about 95% of runs succeed."
+        "Owned the workflow and pipeline of an AI workflow automation system in production since October 2026 (n8n, a Hermes agent, LangGraph): a Jira poller triggers it, email-thread context feeds a rule-based decision engine, and Slack alerts the owner. Added guardrails and a decision directory, built from users' responses to the prototype and from business rules.",
+        "Built the LangGraph orchestration layer: workflows that extract requirements from university emails, documents and web pages, with evidence from the source.",
+        "Optimised the application automation once it went into production in May 2026: moved it to AWS, which ended the bot stalls; extended the pipeline to take new kinds of data without code changes; and brought a submission to about 5 minutes of bot time, against about 30 by hand. 4,300+ submissions to 70+ portals; about 94% of runs succeed."
       ]
     },
     {
@@ -86,8 +91,8 @@
       "start": "2024-11",
       "end": "2026-05",
       "highlights": [
-        "Designed the architecture of the initial RabbitMQ-based application automation; built its pipeline and logic and the university-specific configurations, and split it into three containers so one failing feature can't take the whole system down. Prototype released March 2026.",
-        "Built 25+ modular ETL pipelines that normalise heterogeneous external data into one internal format.",
+        "Built the config-driven Playwright application engine, its pipeline logic and the university-specific configurations (70+ portals today), and split the project into three containers so one failing feature can't take the whole system down. Prototype released March 2026.",
+        "Built 25+ modular ETL pipelines that normalise heterogeneous external data into one internal format, and wrote university-portal automation and scraping scripts in TypeScript and Node.js (Express, NestJS), used in production.",
         "Built a real-time OTP event service on GCP Pub/Sub with webhooks, acknowledgement, duplicate detection and timeout handling, so emailed login codes stopped blocking the earlier automation."
       ]
     },
@@ -112,36 +117,41 @@
       "since": "2026-10",
       "stack": [
         "n8n",
-        "Hermes",
+        "Hermes agent",
         "LangGraph",
-        "RAG",
         "Jira",
         "Slack"
       ],
-      "my_part": "Designed the architecture; built the workflow and pipeline. Colleagues built some components.",
+      "my_part": "Owned the workflow and pipeline, including the LangGraph orchestration layer, and the guardrails and decision directory. The system as a whole is team work; the architecture was a team decision.",
+      "how_it_works": "Evidence-grounded LLM extraction feeds a rule-based decision engine (most specific rule wins), with human review. Not RAG and not autonomous.",
       "results": [
         "In production since October 2026",
         "Impact not yet measured, so no figure is claimed"
+      ],
+      "open": [
+        "No replay test: new rules are not yet run against past tickets"
       ]
     },
     {
       "name": "Application Automation",
       "kind": "production at Edvoy (internal; no public code)",
       "case_study": "https://sudharsan2816.github.io/app-automation.html",
+      "released": "2026-03",
       "since": "2026-05",
       "stack": [
-        "RabbitMQ",
+        "Playwright",
+        "Celery/RabbitMQ (queue layer, his manager's)",
         "Docker",
         "AWS"
       ],
-      "my_part": "As Junior Data Engineer: designed the initial architecture, built the pipeline and its logic, wrote the university configurations, split it into three containers. After promotion: optimised it in production (AWS move, new kinds of data without code changes, ~5 minutes of bot time per submission). The config-per-portal approach was the platform lead's; the AWS move was his manager's idea.",
+      "my_part": "Owns the config-driven Playwright application engine. As Junior Data Engineer: built it, its pipeline logic and the university configurations, and split it into three containers. After promotion: optimised it in production (AWS move, new kinds of data without code changes, ~5 minutes of bot time per submission). The Celery/RabbitMQ queue layer is his manager's; the config-per-portal approach was the platform lead's; the AWS move was his manager's idea.",
       "results": [
-        "3,400+ submissions in total since the first release in March 2026 (not per day)",
-        "~95% of runs succeed: successful / (successful + failed), user-stopped runs excluded",
+        "4,300+ submissions in total since the first release in March 2026 (not per day)",
+        "~94% of runs succeed: successful / (successful + failed), user-stopped runs excluded",
         "~5 minutes of bot time per submission vs ~30 by hand (human pauses excluded)",
-        "70+ university portals"
-      ],
-      "released": "2026-03"
+        "70+ university portals",
+        "A person approves each final submit"
+      ]
     },
     {
       "name": "Pipelines and Events",
@@ -149,6 +159,9 @@
       "case_study": "https://sudharsan2816.github.io/data-pipelines.html",
       "since": "2024-11",
       "stack": [
+        "TypeScript",
+        "Node.js (Express, NestJS)",
+        "Playwright",
         "GCP Pub/Sub",
         "webhooks",
         "MongoDB"
@@ -156,6 +169,7 @@
       "my_part": "All of it, as Junior Data Engineer.",
       "results": [
         "25+ ETL pipelines into one internal format",
+        "University-portal automation and scraping scripts in TypeScript and Node.js, used in production",
         "OTP event service with acknowledgement, duplicate detection and timeouts"
       ]
     }
@@ -171,14 +185,16 @@
         "FastAPI",
         "FAISS",
         "NVIDIA NIM",
+        "Cohere Rerank",
         "React",
         "Docker"
       ],
-      "tests_in_ci": 96,
+      "tests_in_ci": 119,
       "results": [
         "Fixed-size chunks beat semantic chunking on 32 labelled questions: complete-hit@3 100% vs 90.6%",
         "305-word chunks with 38 words of overlap, picked by a size sweep: hit@1 71.9%, MRR 0.885",
-        "Live chat test passed 9 of 12; after fixes the retest passed 10 of 10"
+        "Live chat test passed 9 of 12; after fixes the retest passed 10 of 10",
+        "Migrated off retired models in November 2026; per-task reasoning control took lookups from ~22 s to ~4 s"
       ]
     },
     {
@@ -222,27 +238,53 @@
         "6 roles mapped to 11 data permissions across 4 source types"
       ],
       "not_measured": "Retrieval quality"
+    },
+    {
+      "name": "Activation Control Tower",
+      "kind": "personal build",
+      "topic": "Automation",
+      "code": "https://github.com/Sudharsan2816/activation-control-tower",
+      "stack": [
+        "Playwright",
+        "FastAPI",
+        "SQLite",
+        "HMAC webhooks"
+      ],
+      "tests": 19,
+      "results": [
+        "Detects a CAPTCHA, pauses, and hands it to a person in a live view; it never solves one",
+        "HMAC-signed webhooks for verification codes, one job per idempotency key, retries with backoff",
+        "Saved sessions and a partner-API path; runs only against fake provider sites built in the repo"
+      ],
+      "note": "Demo-scale numbers only (single runs); built with AI coding tools as helpers"
     }
   ],
   "skills": {
     "production_at_edvoy": [
-      "RabbitMQ, distributed task orchestration",
+      "Config-driven Playwright browser automation",
       "n8n, Hermes, LangGraph agent workflows",
-      "RAG over email threads",
+      "Rule-based decision engines, evidence-grounded LLM extraction",
       "Slack and Jira integrations",
+      "TypeScript, Node.js (Express, NestJS), Playwright scraping",
       "GCP Pub/Sub, webhooks, event-driven design",
       "ETL pipelines, data normalisation",
+      "Queue-fed workers (Celery, RabbitMQ), failure isolation in containers",
       "Idempotency, retries, failure recovery",
       "Python, async FastAPI",
       "MongoDB, AWS EC2/S3, Docker"
     ],
     "personal_builds": [
-      "Two-stage retrieval: FAISS + NIM reranking",
+      "Two-stage retrieval: FAISS + reranking (Cohere, NVIDIA)",
       "Chunking benchmarks, retrieval eval (hit@k, MRR)",
+      "Model migrations, per-task reasoning control, non-blocking model calls",
       "NVIDIA NIM embeddings, SQLAlchemy",
       "Role-filtered retrieval, JWT, audit logs",
       "HMAC webhook verification, human approval gates",
+      "Human hand-off, signed webhooks, idempotent jobs, encrypted secrets",
       "GitHub API, Claude and OpenAI APIs"
+    ],
+    "learning": [
+      "LLM eval datasets: golden sets, Pydantic validators, field-level precision/recall (code not public yet)"
     ],
     "tooling": [
       "Claude Code",
@@ -274,6 +316,11 @@
     }
   ],
   "notes": [
+    {
+      "date": "2026-11-19",
+      "title": "When every hosted model was retired: a migration and three reliability fixes",
+      "url": "https://github.com/Sudharsan2816/Projects/blob/main/ai-market-research-copilot/docs/MODEL_MIGRATION_2026-11.md"
+    },
     {
       "date": "2026-09-13",
       "title": "A RAG regression suite: recall, citations and a faithfulness check",

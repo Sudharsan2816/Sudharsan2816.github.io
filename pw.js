@@ -156,7 +156,7 @@
         var p = P[sel.i];
         kids.push(h('p', { class: 'rd-kind' + (p.prod ? ' prod' : ''), text: p.kind }), h(isWide ? 'h3' : 'p', { class: 'rd-title', text: p.name }), h('p', { class: 'rd-lede', text: p.lede }), h('p', { class: 'rd-body', text: p.body }),
           h('p', { class: 'rd-metric' }, [h('b', { text: p.metric }), h('span', { text: p.metricNote })]), h('p', { class: 'rd-stack', text: p.stack }));
-        if (p.caseHref) kids.push(h('p', { class: 'rd-links' }, [h('a', { href: p.caseHref, text: 'Case study →' }), p.tryHref ? h('a', { href: p.tryHref, text: 'Try it →' }) : null, p.codeHref ? h('a', { href: p.codeHref, target: '_blank', rel: 'noopener', text: 'Code ↗' }) : null]));
+        if (p.caseHref || p.codeHref) kids.push(h('p', { class: 'rd-links' }, [p.caseHref ? h('a', { href: p.caseHref, text: 'Case study →' }) : null, p.tryHref ? h('a', { href: p.tryHref, text: 'Try it →' }) : null, p.codeHref ? h('a', { href: p.codeHref, target: '_blank', rel: 'noopener', text: 'Code ↗' }) : null]));
         if (p.note) kids.push(h('p', { class: 'rd-body', text: p.note }));
         if (isWide) readmeHead.textContent = 'readme.txt — ' + p.code;
       } else {
@@ -184,10 +184,11 @@
     function apply() {
       var wide = WIDE.matches;
       cards.forEach(function (c, k) {
-        var off = ((k - ci + 4) % 3) - 1;
+        var n = cards.length, r = (k - ci + n) % n, back = r !== 0 && r !== 1 && r !== n - 1;
+        var off = r === 1 ? 1 : (r === n - 1 && n > 1 ? -1 : 0);
         if (wide) {
-          c.style.setProperty('--off', off); c.style.setProperty('--sc', off ? .82 : 1); c.style.setProperty('--op', off ? .55 : 1); c.style.setProperty('--z', 3 - Math.abs(off));
-          if (off) { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); } else { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
+          c.style.setProperty('--off', off); c.style.setProperty('--sc', back ? .7 : off ? .82 : 1); c.style.setProperty('--op', back ? 0 : off ? .55 : 1); c.style.setProperty('--z', back ? 0 : 3 - Math.abs(off));
+          if (r !== 0) { c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); } else { c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); }
         } else {
           ['--off', '--sc', '--op', '--z'].forEach(function (v) { c.style.removeProperty(v); });
           c.removeAttribute('inert'); c.removeAttribute('aria-hidden');
@@ -197,7 +198,7 @@
     }
     sec.querySelector('[data-prev]').addEventListener('click', function () { ci = (ci + cards.length - 1) % cards.length; apply(); });
     sec.querySelector('[data-next]').addEventListener('click', function () { ci = (ci + 1) % cards.length; apply(); });
-    list.addEventListener('keydown', function (e) { if (!WIDE.matches) return; if (e.key === 'ArrowRight') { ci = (ci + 1) % 3; apply(); } if (e.key === 'ArrowLeft') { ci = (ci + 2) % 3; apply(); } });
+    list.addEventListener('keydown', function (e) { if (!WIDE.matches) return; if (e.key === 'ArrowRight') { ci = (ci + 1) % cards.length; apply(); } if (e.key === 'ArrowLeft') { ci = (ci + cards.length - 1) % cards.length; apply(); } });
     onWide(apply); apply();
   }
 

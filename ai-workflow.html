@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Workflow Automation · Sudharsan V S</title>
-<meta name="description" content="An LLM workflow in production at Edvoy since October 2026: RAG over email threads, a decision directory and guardrails that decide when it acts and when a person is alerted. n8n, Hermes and LangGraph.">
+<meta name="description" content="An LLM workflow in production at Edvoy since October 2026: evidence-grounded LLM extraction, a rule-based decision engine and human review. I owned its workflow and pipeline, including the LangGraph orchestration layer. n8n, Hermes and LangGraph.">
 <meta property="og:title" content="AI Workflow Automation · Sudharsan V S">
-<meta property="og:description" content="An LLM workflow in production at Edvoy since October 2026: RAG over email threads, a decision directory and guardrails that decide when it acts and when a person is alerted. n8n, Hermes and LangGraph.">
+<meta property="og:description" content="An LLM workflow in production at Edvoy since October 2026: evidence-grounded LLM extraction, a rule-based decision engine and human review. I owned its workflow and pipeline, including the LangGraph orchestration layer. n8n, Hermes and LangGraph.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sudharsan2816.github.io/ai-workflow.html">
 <meta property="og:image" content="https://sudharsan2816.github.io/og/ai-workflow.png">
@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH · RAG   ●   JIRA IN, SLACK OUT   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH · RAG   ●   JIRA IN, SLACK OUT   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH · RAG   ●   JIRA IN, SLACK OUT   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH · RAG   ●   JIRA IN, SLACK OUT   ●   </span></div>
+  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH   ●   THE MODEL EXTRACTS, RULES DECIDE, A PERSON REVIEWS   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH   ●   THE MODEL EXTRACTS, RULES DECIDE, A PERSON REVIEWS   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH   ●   THE MODEL EXTRACTS, RULES DECIDE, A PERSON REVIEWS   ●   </span><span>CASE STUDY · AI WORKFLOW AUTOMATION   ●   IN PRODUCTION AT EDVOY SINCE OCT 2026   ●   N8N · HERMES · LANGGRAPH   ●   THE MODEL EXTRACTS, RULES DECIDE, A PERSON REVIEWS   ●   </span></div>
 </div>
 
 <header class="top">
@@ -37,7 +37,7 @@
       <a href="#problem">Problem</a><a href="#architecture">Architecture</a><a class="strong" href="#own">Who built what</a><a href="#decisions">Decisions</a><a href="#roadmap">How it was built</a><a href="#failures">Failures</a>
     </nav>
     <div class="acts">
-      <button class="search" type="button" data-cmdk-open aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span><kbd>Ctrl K</kbd></button>
+      <button class="search" type="button" data-cmdk-open aria-label="search Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span> <kbd>Ctrl K</kbd></button>
       <a class="pill-btn o only-wide" href="app-automation.html">Next: Automation →</a>
     </div>
   </div>
@@ -49,48 +49,47 @@
   <div class="c-hero-main">
     <p class="c-kick"><span class="prod-tag">PRODUCTION · EDVOY</span>~/edvoy/ai-workflow · production · since oct 2026</p>
     <h1 id="h1">AI Workflow <span class="mk">Automation</span></h1>
-    <p class="c-lede">An LLM workflow in production at Edvoy. It reads the email thread behind each Jira ticket, works out what the case needs, and decides whether to act or bring in a person. The hard part wasn’t calling the model: it was <em>deciding when the system may act on its own</em>.</p>
+    <p class="c-lede">An LLM workflow in production at Edvoy. When a Jira ticket comes in, it reads the email thread behind it, extracts what the case needs with evidence from the source, and a rule-based decision engine decides, with a person reviewing. The hard part wasn’t calling the model: it was <em>deciding what the model may decide</em>.</p>
   </div>
   <dl class="spec">
-    <div><dt>my part</dt><dd>Designed the architecture; built the workflow and pipeline</dd></div>
-    <div><dt>stack</dt><dd>n8n, Hermes, LangGraph, RAG, Jira, Slack</dd></div>
-    <div><dt>status</dt><dd>In production since October 2026</dd></div>
+    <div><dt>my part</dt><dd>Owned the workflow and pipeline, including the LangGraph orchestration layer</dd></div>
+    <div><dt>stack</dt><dd>n8n, Hermes agent, LangGraph, Jira, Slack</dd></div>
+    <div><dt>status</dt><dd>In production since October 2026; the system as a whole is team work</dd></div>
     <div><dt>code</dt><dd>Internal to Edvoy. No code, data or screenshots are public.</dd></div>
   </dl>
 </section>
 
 <div class="facts" role="list" aria-label="Headline numbers">
   <div class="fact" role="listitem"><p class="n">Oct 2026</p><p>in production since</p></div>
-  <div class="fact" role="listitem"><p class="n">Jira<span class="r">→</span>Slack</p><p>a ticket comes in; a person is alerted only when the case needs one</p></div>
-  <div class="fact" role="listitem"><p class="n">4</p><p>stages, built in order: retrieval, trigger, alerts, guardrails</p></div>
-  <div class="fact" role="listitem"><p class="n">3</p><p>kinds of source its LangGraph workflows extract requirements from</p></div>
+  <div class="fact" role="listitem"><p class="n">Jira<span class="r">→</span>Slack</p><p>a ticket comes in; the person responsible is alerted</p></div>
+  <div class="fact" role="listitem"><p class="n">Rules</p><p>decide the outcome; the model only extracts, with evidence</p></div>
+  <div class="fact" role="listitem"><p class="n">3</p><p>kinds of source it extracts requirements from: emails, documents, web pages</p></div>
 </div>
 
 <section id="problem" class="sec" aria-labelledby="h-problem">
   <div class="sh"><span class="sh-n">01</span><h2 id="h-problem">Problem</h2><span class="sh-cmd">$ cat PROBLEM.md</span></div>
   <div class="prob">
-    <p>At Edvoy, an existing automation already turned relevant incoming emails into Jira tickets. A ticket on its own is thin: the context that decides what should happen sits in the email thread behind it. And cases vary, so the same kind of ticket can need different decisions.</p>
-    <p>The system had to decide those cases without asking a person every time, and still bring a person in when a case needed one. That boundary is the hard part of the system, more than the model calls.</p>
+    <p>At Edvoy, an existing automation already turned relevant incoming emails into Jira tickets. A ticket on its own is thin: what decides the case sits in the email thread behind it, and in the documents and web pages it points to. And cases vary, so the same kind of ticket can need different decisions.</p>
+    <p>A model is good at reading that messy material, but the decisions have business consequences. So the work split three ways: the model extracts, with evidence; rules decide; and a person reviews. Getting that split right was the hard part.</p>
   </div>
 </section>
 
 <section id="architecture" class="sec" aria-labelledby="h-arch">
   <div class="sh"><span class="sh-n">02</span><h2 id="h-arch">Architecture</h2><span class="sh-cmd">pick a node</span></div>
-  <div class="board arch" data-arch data-start="3">
-    <p class="k">a case, end to end · 6 nodes</p>
-    <div class="arch-path js-only" role="group" aria-label="A case, end to end"><button class="anode" type="button" aria-pressed="false"><span>01</span><b>Jira poller</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>02</span><b>Thread retrieval</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>03</span><b>Agent step</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>04</span><b>Decision directory</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>05</span><b>Guardrails</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>06</span><b>Slack alert</b></button></div>
+  <div class="board arch" data-arch data-start="2">
+    <p class="k">a case, end to end · 5 nodes</p>
+    <div class="arch-path js-only" role="group" aria-label="A case, end to end"><button class="anode" type="button" aria-pressed="false"><span>01</span><b>Jira poller</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>02</span><b>Email-thread context</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>03</span><b>LangGraph extraction</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>04</span><b>Decision engine</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>05</span><b>Slack and review</b></button></div>
     <p class="k side js-only">around it</p>
-    <div class="arch-side js-only" role="group" aria-label="Supporting parts"><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>n8n workflow</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>LangGraph extraction</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>Mail → Jira</b></button></div>
+    <div class="arch-side js-only" role="group" aria-label="Supporting parts"><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>n8n and Hermes</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>Guardrails</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>Mail → Jira</b></button></div>
     <div class="arch-d js-only" aria-live="polite"><p class="a"></p><p class="b"></p></div>
     <dl class="arch-all no-js">
-      <div data-step="node 1 of 6 · a case, end to end"><dt>Jira poller</dt><dd>Picks up new tickets and starts the pipeline. The tickets come from an existing mail-to-Jira automation that I didn’t build.</dd></div>
-      <div data-step="node 2 of 6 · a case, end to end"><dt>Thread retrieval</dt><dd>RAG over the email thread behind the ticket, so a decision rests on the whole conversation, not just the latest message.</dd></div>
-      <div data-step="node 3 of 6 · a case, end to end"><dt>Agent step</dt><dd>Runs on Hermes, an agentic AI platform. The model works out what the case needs and suggests what should happen; it doesn’t get the final say.</dd></div>
-      <div data-step="node 4 of 6 · a case, end to end"><dt>Decision directory</dt><dd>Records which decision applies to each kind of case, so varied cases get the right outcome without pulling a person in every time. Written from the business rules and from how users responded to the prototype.</dd></div>
-      <div data-step="node 5 of 6 · a case, end to end"><dt>Guardrails</dt><dd>Together with the decision directory, they decide the outcome: the system acts, or the case goes to a person.</dd></div>
-      <div data-step="node 6 of 6 · a case, end to end"><dt>Slack alert</dt><dd>Alerts the person responsible, so people are pulled in only when a case needs them.</dd></div>
-      <div data-step="supporting part"><dt>n8n workflow</dt><dd>Orchestrates the steps above. The workflow and its pipeline are mine.</dd></div>
-      <div data-step="supporting part"><dt>LangGraph extraction</dt><dd>LangGraph workflows in the same system extract requirements from university emails, documents and web pages.</dd></div>
+      <div data-step="node 1 of 5 · a case, end to end"><dt>Jira poller</dt><dd>Picks up new tickets and starts the pipeline. The tickets come from an existing mail-to-Jira automation that I didn’t build.</dd></div>
+      <div data-step="node 2 of 5 · a case, end to end"><dt>Email-thread context</dt><dd>The thread behind the ticket is read in full, so the case isn’t judged from its latest message alone.</dd></div>
+      <div data-step="node 3 of 5 · a case, end to end"><dt>LangGraph extraction</dt><dd>My orchestration layer. LLM extraction pulls out what the case needs, each value with evidence from the source: university emails, documents and web pages.</dd></div>
+      <div data-step="node 4 of 5 · a case, end to end"><dt>Decision engine</dt><dd>Rule-based. The decision directory maps each kind of case to its decision, and the most specific rule wins: a course-level rule overrides a general one.</dd></div>
+      <div data-step="node 5 of 5 · a case, end to end"><dt>Slack and review</dt><dd>Slack alerts the person responsible, who reviews the outcome. A reviewer decision no rule covered becomes a new, specific rule.</dd></div>
+      <div data-step="supporting part"><dt>n8n and Hermes</dt><dd>The workflow runs on n8n with a Hermes agent. The system as a whole is team work.</dd></div>
+      <div data-step="supporting part"><dt>Guardrails</dt><dd>Built from how users responded to the prototype and from business rules.</dd></div>
       <div data-step="supporting part"><dt>Mail → Jira</dt><dd>The automation that creates tickets from incoming mail. It was already in place, and isn’t mine.</dd></div>
     </dl>
   </div>
@@ -99,8 +98,8 @@
 <section id="own" class="sec" aria-labelledby="h-own">
   <div class="sh"><span class="sh-n">03</span><h2 id="h-own">Who built what</h2><span class="sh-cmd">$ git blame --team</span></div>
   <div class="own">
-    <div class="own-c mine"><h3>Mine</h3><ul><li>The architecture: which pieces exist, how they connect, and the path a case takes through them.</li><li>The n8n workflow and the pipeline.</li><li>The build order: retrieval first, then the Jira trigger, then Slack alerts, and finally the guardrails and decision directory.</li></ul></div>
-    <div class="own-c"><h3>Not mine</h3><ul><li>Some components inside the pipeline, built by colleagues.</li><li>The mail-to-Jira automation that creates the tickets.</li><li>Hermes, the agentic AI platform it runs on.</li></ul></div>
+    <div class="own-c mine"><h3>Mine</h3><ul><li>The workflow and the pipeline.</li><li>The LangGraph orchestration layer: workflows that extract requirements from university emails, documents and web pages, with evidence.</li><li>The guardrails and the decision directory, built from how users responded to the prototype and from business rules.</li></ul></div>
+    <div class="own-c"><h3>Not mine</h3><ul><li>The architecture as a whole: a team decision. Colleagues built other components.</li><li>The mail-to-Jira automation that creates the tickets.</li><li>Hermes, the agent platform it runs on.</li></ul></div>
     <figure class="own-q"><blockquote>“What makes him exceptional is his pragmatic caution: he builds systems where the model suggests, but logic and human review make the final call.”</blockquote><figcaption>GIBIN MATHEW · DATA &amp; AUTOMATION MANAGER, EDVOY · MANAGED ME DIRECTLY</figcaption></figure>
   </div>
 </section>
@@ -109,15 +108,15 @@
   <div class="sh"><span class="sh-n">04</span><h2 id="h-dec">Decisions and trade-offs</h2><span class="sh-cmd">$ git log --grep=decision</span></div>
   <details class="dec" name="dec" open>
     <summary><span class="dec-n">01</span><h3 class="dec-t">A decision directory, instead of asking a person every time</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>A directory that records which decision applies to each kind of case, written from the business rules and from how users responded to a working prototype.</div><div><span class="lbl">Why</span>Cases vary. A system that asks a person about each one only moves the work around; one that never asks will get some cases wrong.</div><div class="trade"><span class="lbl">Cost</span>The directory covers the kinds of case written into it, so it has to grow as new kinds appear and as the rules change.</div></div>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>A directory that records which decision applies to each kind of case; when two rules match, the most specific one wins.</div><div><span class="lbl">Why</span>Cases vary. A system that asks a person about each one only moves the work around; one that never asks will get some cases wrong.</div><div class="trade"><span class="lbl">Cost</span>The directory covers the kinds of case written into it, so it grows with every new kind of case and every rule change.</div></div>
   </details>
   <details class="dec" name="dec">
-    <summary><span class="dec-n">02</span><h3 class="dec-t">Retrieve the whole email thread, not just the ticket</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>RAG over the email thread behind each ticket before anything is decided.</div><div><span class="lbl">Why</span>The ticket is created from a single email; the context that decides the case can sit earlier in the thread.</div><div class="trade"><span class="lbl">Cost</span>Every case pays for a retrieval step before a decision.</div></div>
+    <summary><span class="dec-n">02</span><h3 class="dec-t">The model extracts; it doesn’t decide</h3><span class="sign" aria-hidden="true"></span></summary>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>LLM extraction in LangGraph where each value comes with evidence from the source, feeding a rule-based decision engine.</div><div><span class="lbl">Why</span>A reviewer can check a value against its source, and a decision can be traced to the rule that made it.</div><div class="trade"><span class="lbl">Cost</span>Every new kind of case needs a rule before the system can decide it.</div></div>
   </details>
   <details class="dec" name="dec">
     <summary><span class="dec-n">03</span><h3 class="dec-t">Guardrails last, built from a working prototype</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>Retrieval, then the Jira trigger, then Slack alerts, then the guardrails and decision directory.</div><div><span class="lbl">Why</span>The guardrails were written from how users responded to the prototype, so the prototype had to exist first.</div><div class="trade"><span class="lbl">Cost</span>The system went live only once that last step was in.</div></div>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>Email context, then the Jira trigger, then Slack alerts, then the guardrails and decision directory.</div><div><span class="lbl">Why</span>The guardrails were written from how users responded to the prototype, so the prototype had to exist first.</div><div class="trade"><span class="lbl">Cost</span>The system went live only once that last step was in.</div></div>
   </details>
 </section>
 
@@ -125,14 +124,14 @@
   <div class="sh"><span class="sh-n">05</span><h2 id="h-road">How it was built</h2><span class="sh-cmd">$ git log --oneline</span></div>
   <p class="road-intro">Internal work, so there are no public commits to link. These are the steps, from my side of the work.</p>
   <ol class="road">
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 1</b></span><span class="st"><b>RAG over the email thread</b><span>Retrieval came first: the context behind a ticket.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 1</b></span><span class="st"><b>Email-thread context</b><span>Reading the thread behind a ticket came first.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 2</b></span><span class="st"><b>Jira poller</b><span>New tickets start the pipeline.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 3</b></span><span class="st"><b>Slack alerts</b><span>The responsible person hears about the cases that need them.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 4</b></span><span class="st"><b>A prototype in front of users</b><span>I watched how the people who would use it responded.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 5</b></span><span class="st"><b>The decision directory</b><span>Which decision applies to each kind of case, written from the business rules and those responses.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 6</b></span><span class="st"><b>Guardrails</b><span>Checks before the system may act; a case that doesn’t clear them goes to a person.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 5</b></span><span class="st"><b>The decision directory</b><span>Which decision applies to each kind of case; the most specific rule wins.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 6</b></span><span class="st"><b>Guardrails</b><span>Written from the business rules and from how users responded to the prototype.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 7</b></span><span class="st"><b>Into production</b><span>Running on real cases.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Also</b></span><span class="st"><b>LangGraph extraction</b><span>Workflows in the same system that pull requirements out of university emails, documents and web pages.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Also</b></span><span class="st"><b>LangGraph orchestration layer</b><span>Evidence-grounded extraction from university emails, documents and web pages.</span></span></span></div></li>
     <li><div class="now-row"><b>Open now</b><a href="#next">What this page doesn’t show</a></div></li>
   </ol>
 </section>
@@ -140,10 +139,11 @@
 <section id="failures" class="sec" aria-labelledby="h-fail">
   <div class="sh"><span class="sh-n">06</span><h2 id="h-fail">Failure modes and guardrails</h2><span class="sh-cmd">if → then</span></div>
   <div class="fms">
-    <div class="fm"><p class="fm-if">if a case clears the decision directory and guardrails</p><p class="fm-then">The system acts on it without pulling a person in.</p></div>
-    <div class="fm"><p class="fm-if">if it doesn’t</p><p class="fm-then">Slack alerts the responsible person instead of the system guessing.</p></div>
-    <div class="fm"><p class="fm-if">if the ticket alone lacks the context</p><p class="fm-then">Retrieval pulls it from the email thread behind the ticket.</p></div>
+    <div class="fm"><p class="fm-if">if a case matches a rule</p><p class="fm-then">The decision engine applies it; the outcome traces back to that rule.</p></div>
+    <div class="fm"><p class="fm-if">if two rules match</p><p class="fm-then">The most specific wins: a course-level rule overrides a general one.</p></div>
+    <div class="fm"><p class="fm-if">if a reviewer makes a call no rule covered</p><p class="fm-then">It becomes a new, specific rule.</p></div>
     <div class="fm"><p class="fm-if">if someone needs to know why it did something</p><p class="fm-then">Every agent call is logged.</p></div>
+    <div class="fm"><p class="fm-if">if a new rule would change an old decision</p><p class="fm-then">Nothing catches that yet: new rules aren’t replayed against past tickets.</p></div>
   </div>
 </section>
 
@@ -152,7 +152,8 @@
     <h2 id="h-next">What this page doesn’t show</h2>
     <ul>
       <li>No impact figures yet. The useful ones are how many cases it decides without a person, how often it escalates, and how often a decision turns out wrong. Until those are measured, none are claimed here.</li>
-      <li>The numbers elsewhere on this site (3,400+ submissions, ~30 → ~5 minutes) belong to the application automation, not to this system.</li>
+      <li>No replay test: new rules aren’t run against past tickets, so a new rule could change an earlier decision unnoticed. That’s the obvious next safeguard.</li>
+      <li>The numbers elsewhere on this site (4,300+ submissions, ~30 → ~5 minutes) belong to the application engine, not to this system.</li>
       <li>It’s an internal Edvoy system, so there’s no code, data or screenshots. I’m happy to walk through the design in conversation.</li>
     </ul>
   </div>
