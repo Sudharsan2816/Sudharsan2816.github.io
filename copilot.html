@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   96 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   96 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   96 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   96 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span></div>
+  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   119 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   119 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   119 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span><span>CASE STUDY · MARKET RESEARCH COPILOT   ●   RAG   ●   119 TESTS IN CI   ●   32 LABELLED QUESTIONS   ●   CODE ON GITHUB   ●   </span></div>
 </div>
 
 <header class="top">
@@ -37,7 +37,7 @@
       <a href="#problem">Problem</a><a href="#architecture">Architecture</a><a class="strong" href="#try">Try it</a><a href="#decisions">Decisions</a><a href="#evaluation">Evaluation</a><a href="#roadmap">How it was built</a><a href="#failures">Failures</a>
     </nav>
     <div class="acts">
-      <button class="search" type="button" data-cmdk-open aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span><kbd>Ctrl K</kbd></button>
+      <button class="search" type="button" data-cmdk-open aria-label="search Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span> <kbd>Ctrl K</kbd></button>
       <a class="pill-btn o only-wide" href="review.html">Next: Code Review →</a>
     </div>
   </div>
@@ -52,8 +52,8 @@
     <p class="c-lede">A document-grounded research assistant where the most important decision was the least glamorous one: <em>fixed-size chunks beat semantic chunking</em>, and the benchmark shows why.</p>
   </div>
   <dl class="spec">
-    <div><dt>stack</dt><dd>FastAPI, FAISS, NVIDIA NIM, React, Docker</dd></div>
-    <div><dt>tests</dt><dd>96 automated tests in CI</dd></div>
+    <div><dt>stack</dt><dd>FastAPI, FAISS, NVIDIA NIM, Cohere Rerank, React, Docker</dd></div>
+    <div><dt>tests</dt><dd>119 automated tests in CI</dd></div>
     <div><dt>evaluation</dt><dd>Chunking benchmark, size sweep, live chat test, regression suite</dd></div>
     <div><dt>code</dt><dd><a href="https://github.com/Sudharsan2816/Projects/tree/main/ai-market-research-copilot" target="_blank" rel="noopener">Public on GitHub ↗</a></dd></div>
   </dl>
@@ -61,7 +61,7 @@
 
 <div class="facts" role="list" aria-label="Headline numbers">
   <div class="fact" role="listitem"><p class="n">100<small>%</small> <span class="r">/</span> 90.6<small>%</small></p><p>complete-hit@3, fixed vs semantic chunking, 32 labelled questions</p></div>
-  <div class="fact" role="listitem"><p class="n">20<span class="r">→</span>6</p><p>FAISS candidates reranked by an NVIDIA NIM model</p></div>
+  <div class="fact" role="listitem"><p class="n">20<span class="r">→</span>6</p><p>FAISS candidates reranked; Cohere Rerank by default since November</p></div>
   <div class="fact" role="listitem"><p class="n">0.35</p><p>similarity floor below which it says &quot;not covered&quot;</p></div>
   <div class="fact" role="listitem"><p class="n">9<small>/12</small> <span class="r">→</span> 10<small>/10</small></p><p>live chat test before and after fixing three failures</p></div>
 </div>
@@ -85,11 +85,11 @@
     <dl class="arch-all no-js">
       <div data-step="node 1 of 7 · request path"><dt>Parser</dt><dd>Reads PDF, CSV, TXT and Markdown; CSVs become 50-row text chunks so tables stay retrievable.</dd></div>
       <div data-step="node 2 of 7 · request path"><dt>Chunker</dt><dd>Fixed 305-word windows with 38 words of overlap, so facts at a boundary appear in both neighbours.</dd></div>
-      <div data-step="node 3 of 7 · request path"><dt>Embeddings</dt><dd>NVIDIA NIM <code>nv-embedqa-e5-v5</code>, L2-normalised so inner product equals cosine. Falls back to local MiniLM if the API fails.</dd></div>
+      <div data-step="node 3 of 7 · request path"><dt>Embeddings</dt><dd>NVIDIA NIM <code>nemotron-3.5-embed-1b</code> since November, when the earlier model was retired; L2-normalised so inner product equals cosine. Falls back to local MiniLM if the API fails.</dd></div>
       <div data-step="node 4 of 7 · request path"><dt>FAISS</dt><dd>One flat inner-product index per session, so one user's documents never answer another user's question.</dd></div>
       <div data-step="node 5 of 7 · request path"><dt>Relevance floor</dt><dd>Drops candidates under 0.35 cosine before reranking; if none survive, the answer is "not covered" with zero sources.</dd></div>
-      <div data-step="node 6 of 7 · request path"><dt>Reranker</dt><dd>NIM <code>nv-rerankqa-mistral-4b-v3</code> orders 20 candidates and keeps 6; if the endpoint is down, embedding order is kept.</dd></div>
-      <div data-step="node 7 of 7 · request path"><dt>Generator</dt><dd>NVIDIA Nemotron, prompted to answer only the current question from the supplied chunks, with citations.</dd></div>
+      <div data-step="node 6 of 7 · request path"><dt>Reranker</dt><dd>Orders 20 candidates and keeps 6. Selectable: Cohere Rerank (the default since every hosted NVIDIA rerank endpoint was retired), NVIDIA, or none. If the provider fails, retrieval order is kept, with a logged warning.</dd></div>
+      <div data-step="node 7 of 7 · request path"><dt>Generator</dt><dd>NVIDIA Nemotron, prompted to answer only the current question from the supplied chunks, with citations. Reasoning is decided per task: off for lookups and summaries, on only for comparison, recommendation and “why” questions, and on for reports.</dd></div>
       <div data-step="supporting part"><dt>Follow-ups</dt><dd>Pronouns and close typos are resolved against report entities; an optional Gemini call condenses the turn. Only the standalone query is embedded, never raw history.</dd></div>
       <div data-step="supporting part"><dt>Report workers</dt><dd>Long market reports run in server-owned jobs with progress stages and restart recovery, capped at 10 active jobs.</dd></div>
       <div data-step="supporting part"><dt>API</dt><dd>FastAPI with optional API-key auth, rate limiting, sanitised uploads and request IDs on every log line.</dd></div>
@@ -121,7 +121,7 @@
   </details>
   <details class="dec" name="dec">
     <summary><span class="dec-n">03</span><h3 class="dec-t">Filter, then rerank, except for comparisons</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>FAISS fetches 20, a 0.35 floor removes weak matches, then NIM reranks to 6. Comparative questions skip the floor and diversify sources first.</div><div><span class="lbl">Rejected</span>Flooring every query. A "Nimbus vs Corvex" question needs evidence from both reports, and the floor can discard one side before the reranker sees it.</div><div class="trade"><span class="lbl">Trade-off</span>Comparisons can pass weaker candidates to the generator. The reranker's lift over embedding order has not been measured separately yet.</div></div>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>FAISS fetches 20, a 0.35 floor removes weak matches, then the reranker keeps 6. Comparative questions skip the floor and diversify sources first.</div><div><span class="lbl">Rejected</span>Flooring every query. A "Nimbus vs Corvex" question needs evidence from both reports, and the floor can discard one side before the reranker sees it.</div><div class="trade"><span class="lbl">Trade-off</span>Comparisons can pass weaker candidates to the generator. The reranker's lift over embedding order has not been measured separately yet.</div></div>
   </details>
   <details class="dec" name="dec">
     <summary><span class="dec-n">04</span><h3 class="dec-t">Embed the question, never the conversation</h3><span class="sign" aria-hidden="true"></span></summary>
@@ -172,7 +172,7 @@
 
 <section id="roadmap" class="sec" aria-labelledby="h-road">
   <div class="sh"><span class="sh-n">06</span><h2 id="h-road">How it was built</h2><span class="sh-cmd">$ git log --oneline</span></div>
-  <p class="road-intro">Built in <b>13 steps</b> and 25 commits, alongside a full-time job, using AI coding tools as helpers along the way. Each step is what I decided, tested and fixed, linked to the commit or report that shows it. Open a step for the details.</p>
+  <p class="road-intro">Built in <b>14 steps</b> and 26 commits, alongside a full-time job, using AI coding tools as helpers along the way. Each step is what I decided, tested and fixed, linked to the commit or report that shows it. Open a step for the details.</p>
   <ol class="road">
     <li><details>
       <summary><span class="wrap-s"><span class="when"><b>Step 1</b></span><span class="st"><b>The RAG core, before any API</b><span>Parser, chunker, embedder, vector store and the RAG service.</span></span></span><span class="sign" aria-hidden="true"></span></summary>
@@ -239,6 +239,11 @@
       <dl class="sgrid"><div><dt class="change">Change</dt><dd>Rewrote the repository README for outside readers and removed internal status reports.</dd></div></dl>
       <p class="ev"><span>Evidence:</span><a href="https://github.com/Sudharsan2816/Projects/commit/0392de39f458b9e17a12e889be755ab87b788d7c" rel="noopener" target="_blank">0392de3</a></p>
     </details></li>
+    <li><details>
+      <summary><span class="wrap-s"><span class="when"><b>Step 14</b></span><span class="st"><b>Every model it used was retired</b><span>Migrated, made the reranker selectable, and decided reasoning per task.</span></span></span><span class="sign" aria-hidden="true"></span></summary>
+      <dl class="sgrid"><div><dt class="problem">Problem</dt><dd>Preparing a live demo, every external model turned out to be retired. The answer model and the hosted rerankers returned not-found errors, and the embedding model failed silently to a local fallback. Then the new reasoning model spent its whole token budget thinking and returned empty answers.</dd></div><div><dt class="change">Change</dt><dd>Moved to current models, made the reranker selectable (Cohere, NVIDIA or none) with a fallback to retrieval order, moved slow model calls into a thread pool, and decided reasoning per task, with a retry without thinking when an answer comes back empty. Wrote check scripts that test every model slot.</dd></div><div><dt class="result">Result</dt><dd>Lookups went from about 22 s with an empty answer to about 4 s with a full one. 119 tests pass in CI.</dd></div><div><dt class="still-open">Still open</dt><dd>Re-run the chunking benchmark with the new embedding model, make the embedding fallback fail loudly, and fix report jobs that stall.</dd></div></dl>
+      <p class="ev"><span>Evidence:</span><a href="https://github.com/Sudharsan2816/Projects/blob/main/ai-market-research-copilot/docs/MODEL_MIGRATION_2026-11.md" rel="noopener" target="_blank">migration notes</a><a href="https://github.com/Sudharsan2816/Projects/commit/7e1ee58693b2c95f4cca32770a00d33e971b4947" rel="noopener" target="_blank">7e1ee58</a></p>
+    </details></li>
     <li><div class="now-row"><b>Open now</b><a href="#next">Limitations and what I&#x27;d do next</a></div></li>
   </ol>
 </section>
@@ -248,8 +253,10 @@
   <div class="fms">
     <div class="fm"><p class="fm-if">if question isn&#x27;t covered by the reports</p><p class="fm-then">Nothing clears the 0.35 floor, so it returns "Not covered in the uploaded documents." with zero sources. The LLM is not called without context.</p></div>
     <div class="fm"><p class="fm-if">if a related but different fact exists (gross vs net margin)</p><p class="fm-then">Says the asked metric is not covered instead of substituting the nearby one.</p></div>
-    <div class="fm"><p class="fm-if">if reranker endpoint unavailable</p><p class="fm-then">Keeps FAISS embedding order and continues.</p></div>
-    <div class="fm"><p class="fm-if">if embedding API fails</p><p class="fm-then">Falls back to the local MiniLM model.</p></div>
+    <div class="fm"><p class="fm-if">if the reranker provider fails</p><p class="fm-then">Keeps FAISS retrieval order, logs a warning and continues.</p></div>
+    <div class="fm"><p class="fm-if">if embedding API fails</p><p class="fm-then">Falls back to the local MiniLM model, silently for now; making it fail loudly is on the list.</p></div>
+    <div class="fm"><p class="fm-if">if a reasoning model spends its budget thinking</p><p class="fm-then">An empty answer is retried once without thinking and logged with its finish reason, instead of a generic failure.</p></div>
+    <div class="fm"><p class="fm-if">if one model call is slow</p><p class="fm-then">Model calls run in a thread pool, so the server keeps answering: /health took about 10 ms during an upload.</p></div>
     <div class="fm"><p class="fm-if">if earlier turns contaminate the answer</p><p class="fm-then">Only the standalone current question is embedded, and the prompt answers only the final question block.</p></div>
     <div class="fm"><p class="fm-if">if unknown or badly misspelled entity</p><p class="fm-then">Strict matching leaves it unresolved, so it is refused rather than mapped to the wrong company.</p></div>
     <div class="fm"><p class="fm-if">if one user&#x27;s documents answering another&#x27;s question</p><p class="fm-then">Separate FAISS index per session; session IDs are validated against path traversal.</p></div>
@@ -263,6 +270,9 @@
     <ul>
       <li>The chunking benchmark used a 6-page corpus. Re-run it on a larger labelled set before treating 305/38 as general.</li>
       <li>Measure the reranker's lift on its own, with the same questions run with and without it.</li>
+      <li>Re-run the chunking benchmark with the new embedding model; the original runs used MiniLM.</li>
+      <li>Make the embedding fallback fail loudly: a silent switch can mix vectors from two models in one index.</li>
+      <li>Find why some report jobs stall at “Preparing sources”, and the intermittent streaming-chat failures.</li>
       <li>Add an independent model judge and adversarial questions (prompt injection inside documents, near-duplicate entities) to the evaluation.</li>
       <li>Allocate retrieval by a context-word budget as well as by chunk count, so smaller chunks don't lose slots.</li>
       <li>Host a public demo; the NVIDIA free tier's latency spikes need a timeout and a visible retry first.</li>

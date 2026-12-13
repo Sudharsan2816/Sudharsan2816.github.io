@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Application Automation · Sudharsan V S</title>
-<meta name="description" content="A RabbitMQ-driven pipeline at Edvoy, designed as a Junior Data Engineer and in production since May 2026: 3,400+ submissions to 70+ university portals since its first release, about 95% of runs succeeding, ~5 minutes of bot time per submission vs ~30 by hand.">
+<meta name="description" content="A config-driven Playwright application engine at Edvoy, in production since May 2026: 4,300+ submissions to 120+ university portals since its first release, about 94% of runs succeeding, ~5 minutes of bot time per submission vs ~30 by hand.">
 <meta property="og:title" content="Application Automation · Sudharsan V S">
-<meta property="og:description" content="A RabbitMQ-driven pipeline at Edvoy, designed as a Junior Data Engineer and in production since May 2026: 3,400+ submissions to 70+ university portals since its first release, about 95% of runs succeeding, ~5 minutes of bot time per submission vs ~30 by hand.">
+<meta property="og:description" content="A config-driven Playwright application engine at Edvoy, in production since May 2026: 4,300+ submissions to 120+ university portals since its first release, about 94% of runs succeeding, ~5 minutes of bot time per submission vs ~30 by hand.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sudharsan2816.github.io/app-automation.html">
 <meta property="og:image" content="https://sudharsan2816.github.io/og/app-automation.png">
@@ -27,7 +27,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="ticker" aria-hidden="true">
-  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   3,400+ SUBMISSIONS   ●   ~95% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   70+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   3,400+ SUBMISSIONS   ●   ~95% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   70+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   3,400+ SUBMISSIONS   ●   ~95% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   70+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   3,400+ SUBMISSIONS   ●   ~95% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   70+ UNIVERSITY PORTALS   ●   </span></div>
+  <div class="ticker-track" aria-hidden="true"><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   4,300+ SUBMISSIONS   ●   ~94% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   120+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   4,300+ SUBMISSIONS   ●   ~94% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   120+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   4,300+ SUBMISSIONS   ●   ~94% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   120+ UNIVERSITY PORTALS   ●   </span><span>CASE STUDY · APPLICATION AUTOMATION   ●   IN PRODUCTION AT EDVOY   ●   4,300+ SUBMISSIONS   ●   ~94% OF RUNS SUCCEED   ●   ~30 → ~5 MIN PER SUBMISSION   ●   120+ UNIVERSITY PORTALS   ●   </span></div>
 </div>
 
 <header class="top">
@@ -37,7 +37,7 @@
       <a href="#problem">Problem</a><a href="#architecture">Architecture</a><a class="strong" href="#own">Who built what</a><a href="#decisions">Decisions</a><a href="#roadmap">How it was built</a><a href="#failures">Failures</a>
     </nav>
     <div class="acts">
-      <button class="search" type="button" data-cmdk-open aria-label="Search the site"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span><kbd>Ctrl K</kbd></button>
+      <button class="search" type="button" data-cmdk-open aria-label="search Ctrl K" aria-keyshortcuts="Control+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg><span class="search-l">search</span> <kbd>Ctrl K</kbd></button>
       <a class="pill-btn o only-wide" href="data-pipelines.html">Next: Pipelines →</a>
     </div>
   </div>
@@ -49,47 +49,47 @@
   <div class="c-hero-main">
     <p class="c-kick"><span class="prod-tag">PRODUCTION · EDVOY</span>~/edvoy/application-automation · production · since may 2026</p>
     <h1 id="h1">Application <span class="mk">Automation</span></h1>
-    <p class="c-lede">A pipeline that fills in and submits applications on university portals, where every portal has its own steps and rules. Released as a prototype in March 2026 and in production since May, it has made <em>3,400+ submissions</em>, and about 95% of its runs succeed.</p>
+    <p class="c-lede">A config-driven Playwright engine that fills in applications on university portals, where every portal has its own steps and rules, and a person approves each final submit. Released as a prototype in March 2026 and in production since May, it has made <em>4,300+ submissions</em>, and about 94% of its runs succeed.</p>
   </div>
   <dl class="spec">
-    <div><dt>my part</dt><dd>As Junior Data Engineer: designed the initial architecture, built the pipeline and its logic, wrote the university configurations, split it into three containers. After my promotion: optimised it in production.</dd></div>
-    <div><dt>stack</dt><dd>RabbitMQ, Docker, AWS, a browser-based bot</dd></div>
+    <div><dt>my part</dt><dd>I own the application engine. As Junior Data Engineer I built it, its pipeline logic and the university configurations, and split it into three containers; after my promotion I optimised it in production.</dd></div>
+    <div><dt>stack</dt><dd>Playwright, Celery/RabbitMQ (the queue layer, my manager’s), Docker, AWS</dd></div>
     <div><dt>status</dt><dd>Prototype released March 2026; in production since May 2026</dd></div>
     <div><dt>code</dt><dd>Internal to Edvoy. No code, data or screenshots are public.</dd></div>
   </dl>
 </section>
 
 <div class="facts" role="list" aria-label="Headline numbers">
-  <div class="fact" role="listitem"><p class="n">3,400+</p><p>submissions in total, since the first release in March 2026</p></div>
-  <div class="fact" role="listitem"><p class="n">~95<small>%</small></p><p>of runs succeed: successful ÷ (successful + failed)</p></div>
+  <div class="fact" role="listitem"><p class="n">4,300+</p><p>submissions in total, since the first release in March 2026</p></div>
+  <div class="fact" role="listitem"><p class="n">~94<small>%</small></p><p>of runs succeed: successful ÷ (successful + failed)</p></div>
   <div class="fact" role="listitem"><p class="n">30<span class="r">→</span>5<small> min</small></p><p>per submission: about 30 by hand vs about 5 of the bot’s time</p></div>
-  <div class="fact" role="listitem"><p class="n">70+</p><p>university portals, each one a configuration</p></div>
+  <div class="fact" role="listitem"><p class="n">120+</p><p>university portals, each one a configuration</p></div>
 </div>
 
 <section id="problem" class="sec" aria-labelledby="h-problem">
   <div class="sh"><span class="sh-n">01</span><h2 id="h-problem">Problem</h2><span class="sh-cmd">$ cat PROBLEM.md</span></div>
   <div class="prob">
     <p>Every application to a university goes through that university’s own portal, and every portal behaves differently: different steps, different fields, different rules. By hand, one submission took about 30 minutes.</p>
-    <p>The system had to run many submissions at once, keep one failure from stopping the rest, and take on a new university without new code.</p>
+    <p>The system had to run many submissions at once, keep one failure from stopping the rest, take on a new university without new code, and still leave the final submit to a person.</p>
   </div>
 </section>
 
 <section id="architecture" class="sec" aria-labelledby="h-arch">
   <div class="sh"><span class="sh-n">02</span><h2 id="h-arch">Architecture</h2><span class="sh-cmd">pick a node</span></div>
-  <div class="board arch" data-arch data-start="0">
+  <div class="board arch" data-arch data-start="1">
     <p class="k">one submission · 5 nodes</p>
-    <div class="arch-path js-only" role="group" aria-label="One submission"><button class="anode" type="button" aria-pressed="false"><span>01</span><b>Task queue</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>02</span><b>Pipeline logic</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>03</span><b>University config</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>04</span><b>Browser bot</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>05</span><b>Run result</b></button></div>
+    <div class="arch-path js-only" role="group" aria-label="One submission"><button class="anode" type="button" aria-pressed="false"><span>01</span><b>Task queue</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>02</span><b>Application engine</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>03</span><b>University config</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>04</span><b>Playwright run</b></button><span class="awire" aria-hidden="true"></span><button class="anode" type="button" aria-pressed="false"><span>05</span><b>Run result</b></button></div>
     <p class="k side js-only">around it</p>
     <div class="arch-side js-only" role="group" aria-label="Supporting parts"><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>Three containers</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>AWS</b></button><button class="anode" type="button" aria-pressed="false"><span>aux</span><b>New data types</b></button></div>
     <div class="arch-d js-only" aria-live="polite"><p class="a"></p><p class="b"></p></div>
     <dl class="arch-all no-js">
-      <div data-step="node 1 of 5 · one submission"><dt>Task queue</dt><dd>RabbitMQ. Each submission becomes a task, scheduled asynchronously and run in parallel, and a failed one can be retried without holding up the rest.</dd></div>
-      <div data-step="node 2 of 5 · one submission"><dt>Pipeline logic</dt><dd>The steps every submission follows, shared across universities. I built the pipeline and the logic it follows.</dd></div>
-      <div data-step="node 3 of 5 · one submission"><dt>University config</dt><dd>What differs per university lives in its configuration, not in new code. I wrote the university-specific configurations; 70+ portals run this way.</dd></div>
-      <div data-step="node 4 of 5 · one submission"><dt>Browser bot</dt><dd>Fills in and submits the application on the portal, staying in contact with the pipeline through the browser’s native host.</dd></div>
-      <div data-step="node 5 of 5 · one submission"><dt>Run result</dt><dd>Each run ends as successful or failed. That’s what the ~95% counts; runs a user stopped are left out.</dd></div>
+      <div data-step="node 1 of 5 · one submission"><dt>Task queue</dt><dd>Celery on RabbitMQ, built by my manager. Each submission becomes a task, run in parallel, and a failed one can be retried without holding up the rest.</dd></div>
+      <div data-step="node 2 of 5 · one submission"><dt>Application engine</dt><dd>Mine. The steps every submission follows, shared across universities and driven by configuration.</dd></div>
+      <div data-step="node 3 of 5 · one submission"><dt>University config</dt><dd>What differs per university lives in its configuration, not in new code. I wrote the configurations; 120+ portals run this way.</dd></div>
+      <div data-step="node 4 of 5 · one submission"><dt>Playwright run</dt><dd>Fills in the application on the portal in a browser, then a person approves the final submit.</dd></div>
+      <div data-step="node 5 of 5 · one submission"><dt>Run result</dt><dd>Each run ends as successful or failed. That’s what the ~94% counts; runs a user stopped are left out.</dd></div>
       <div data-step="supporting part"><dt>Three containers</dt><dd>I dockerised the project and split it into three containers, so one failing feature can’t take the whole system down.</dd></div>
-      <div data-step="supporting part"><dt>AWS</dt><dd>Runs on AWS. Moving off local machines fixed the native-host disconnects that stalled the bot. The move was my manager’s idea; I did the work, after my promotion.</dd></div>
+      <div data-step="supporting part"><dt>AWS</dt><dd>Runs on AWS. Moving off local machines ended the disconnects that stalled the bot. The move was my manager’s idea; I did the work, after my promotion.</dd></div>
       <div data-step="supporting part"><dt>New data types</dt><dd>After my promotion, I extended the pipeline to take new kinds of data without code changes.</dd></div>
     </dl>
   </div>
@@ -98,8 +98,8 @@
 <section id="own" class="sec" aria-labelledby="h-own">
   <div class="sh"><span class="sh-n">03</span><h2 id="h-own">Who built what</h2><span class="sh-cmd">$ git blame --team</span></div>
   <div class="own">
-    <div class="own-c mine"><h3>Mine</h3><ul><li>As Junior Data Engineer: the architecture of the initial RabbitMQ-based automation.</li><li>The automation pipeline and the logic it follows, and the university-specific configurations.</li><li>Dockerising the project and splitting it into three containers.</li><li>After my promotion, in production: moving it to AWS, extending it to take new kinds of data without code changes, and the optimisation that brought a submission to about 5 minutes of bot time.</li></ul></div>
-    <div class="own-c"><h3>Not mine</h3><ul><li>The one-engine, configuration-per-portal approach: that was the platform lead’s.</li><li>The decision to move to AWS: my manager’s idea, though I did the move.</li></ul></div>
+    <div class="own-c mine"><h3>Mine</h3><ul><li>The config-driven Playwright application engine: built as Junior Data Engineer, mine since.</li><li>The pipeline logic every submission follows, and the university-specific configurations.</li><li>Dockerising the project and splitting it into three containers.</li><li>After my promotion, in production: moving it to AWS, extending it to take new kinds of data without code changes, and the optimisation that brought a submission to about 5 minutes of bot time.</li></ul></div>
+    <div class="own-c"><h3>Not mine</h3><ul><li>The Celery/RabbitMQ queue layer: built by my manager.</li><li>The one-engine, configuration-per-portal approach: the platform lead’s.</li><li>The decision to move to AWS: my manager’s idea, though I did the move.</li></ul></div>
     <figure class="own-q"><blockquote>“Every university portal behaves differently, and when one of them broke, he was usually the one who worked out why.”</blockquote><figcaption>MOHAMMED KHALEELULLAH · DATA ENGINEER, EDVOY · SAME TEAM</figcaption></figure>
   </div>
 </section>
@@ -107,16 +107,16 @@
 <section id="decisions" class="sec" aria-labelledby="h-dec">
   <div class="sh"><span class="sh-n">04</span><h2 id="h-dec">Decisions and trade-offs</h2><span class="sh-cmd">$ git log --grep=decision</span></div>
   <details class="dec" name="dec" open>
-    <summary><span class="dec-n">01</span><h3 class="dec-t">A queue between the work and the bot</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>RabbitMQ tasks: each submission is queued, scheduled asynchronously and run in parallel.</div><div><span class="lbl">Why</span>Submissions run side by side instead of one after another, and a failure is retried on its own instead of stopping the batch.</div><div class="trade"><span class="lbl">Cost</span>A broker to run and watch, and every task has to be safe to retry.</div></div>
-  </details>
-  <details class="dec" name="dec">
-    <summary><span class="dec-n">02</span><h3 class="dec-t">Three containers instead of one</h3><span class="sign" aria-hidden="true"></span></summary>
+    <summary><span class="dec-n">01</span><h3 class="dec-t">Three containers instead of one</h3><span class="sign" aria-hidden="true"></span></summary>
     <div class="dec-g"><div><span class="lbl chose">Chose</span>The project dockerised and split into three containers.</div><div><span class="lbl">Why</span>So one failing feature can’t take the whole system down.</div><div class="trade"><span class="lbl">Cost</span>Three things to deploy and keep in step instead of one.</div></div>
   </details>
   <details class="dec" name="dec">
-    <summary><span class="dec-n">03</span><h3 class="dec-t">Each university as a configuration</h3><span class="sign" aria-hidden="true"></span></summary>
-    <div class="dec-g"><div><span class="lbl chose">Chose</span>70+ university configurations on one shared pipeline. The approach was the platform lead’s; the configurations are mine.</div><div><span class="lbl">Why</span>A new portal is new configuration, not new code.</div><div class="trade"><span class="lbl">Cost</span>The configuration has to capture everything that differs between portals, and when a portal changes, its configuration has to change with it.</div></div>
+    <summary><span class="dec-n">02</span><h3 class="dec-t">Each university as a configuration</h3><span class="sign" aria-hidden="true"></span></summary>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>120+ university configurations on one shared engine. The approach was the platform lead’s; the configurations are mine.</div><div><span class="lbl">Why</span>A new portal is new configuration, not new code.</div><div class="trade"><span class="lbl">Cost</span>The configuration has to capture everything that differs between portals, and when a portal changes, its configuration has to change with it.</div></div>
+  </details>
+  <details class="dec" name="dec">
+    <summary><span class="dec-n">03</span><h3 class="dec-t">New kinds of data without code changes</h3><span class="sign" aria-hidden="true"></span></summary>
+    <div class="dec-g"><div><span class="lbl chose">Chose</span>After my promotion, I extended the pipeline so a new kind of data doesn’t need a code change.</div><div><span class="lbl">Why</span>New kinds of data kept arriving, and each code change meant a release.</div><div class="trade"><span class="lbl">Cost</span>The pipeline has to cope with whatever it is given, so the configuration carries more of the logic.</div></div>
   </details>
 </section>
 
@@ -124,16 +124,16 @@
   <div class="sh"><span class="sh-n">05</span><h2 id="h-road">How it was built</h2><span class="sh-cmd">$ git log --oneline</span></div>
   <p class="road-intro">Internal work, so there are no public commits to link. These are the steps, from my side of the work.</p>
   <ol class="road">
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 1</b></span><span class="st"><b>Hand-written automation</b><span>Scripts, plus an OTP watcher for portals that email a login code (see Pipelines and events).</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 2</b></span><span class="st"><b>The initial architecture</b><span>As Junior Data Engineer: a RabbitMQ-based pipeline, and the logic every submission follows.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 3</b></span><span class="st"><b>University configurations</b><span>Each university’s steps and rules as a configuration on the shared pipeline; 70+ portals today.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 1</b></span><span class="st"><b>Hand-written automation</b><span>TypeScript and Node.js scripts for the portals, plus an OTP watcher for portals that email a login code (see Pipelines and events).</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 2</b></span><span class="st"><b>The application engine</b><span>As Junior Data Engineer: a config-driven Playwright engine, and the logic every submission follows.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 3</b></span><span class="st"><b>University configurations</b><span>Each university’s steps and rules as a configuration on the shared engine; 120+ portals today.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 4</b></span><span class="st"><b>Three containers</b><span>Dockerised and split, so one failing feature can’t stop the rest.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 5</b></span><span class="st"><b>Prototype released</b><span>Submissions are counted from here.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 6</b></span><span class="st"><b>Into production</b><span>After my promotion to Data Engineer.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 7</b></span><span class="st"><b>Moved to AWS</b><span>Off local machines, which ended the native-host disconnects that stalled the bot. My manager’s idea; my work.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 7</b></span><span class="st"><b>Moved to AWS</b><span>Off local machines, which ended the disconnects that stalled the bot. My manager’s idea; my work.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 8</b></span><span class="st"><b>New kinds of data</b><span>The pipeline takes them without code changes.</span></span></span></div></li>
     <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Step 9</b></span><span class="st"><b>Faster submissions</b><span>About 5 minutes of bot time per submission, against about 30 by hand.</span></span></span></div></li>
-    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Now</b></span><span class="st"><b>3,400+ submissions</b><span>70+ portals; about 95% of runs succeed.</span></span></span></div></li>
+    <li><div class="road-row"><span class="wrap-s"><span class="when"><b>Now</b></span><span class="st"><b>4,300+ submissions</b><span>120+ portals; about 94% of runs succeed.</span></span></span></div></li>
     <li><div class="now-row"><b>Open now</b><a href="#next">What this page doesn’t show</a></div></li>
   </ol>
 </section>
@@ -143,10 +143,11 @@
   <div class="fms">
     <div class="fm"><p class="fm-if">if one submission fails</p><p class="fm-then">Its task is retried from the queue; the other submissions keep running.</p></div>
     <div class="fm"><p class="fm-if">if one feature fails</p><p class="fm-then">It’s in its own container, so the other two keep running.</p></div>
-    <div class="fm"><p class="fm-if">if the browser’s native host disconnects</p><p class="fm-then">Running locally, the bot lost contact with the pipeline and stalled. Moving the project to AWS fixed it.</p></div>
+    <div class="fm"><p class="fm-if">if a run reaches the final submit</p><p class="fm-then">A person approves it before the application goes in.</p></div>
+    <div class="fm"><p class="fm-if">if the browser loses contact with the pipeline</p><p class="fm-then">Running locally, the bot stalled. Moving the project to AWS fixed it.</p></div>
     <div class="fm"><p class="fm-if">if a portal emails a one-time code at login</p><p class="fm-then">The platform hands the code to a person. An earlier version caught these automatically (see Pipelines and events).</p></div>
-    <div class="fm"><p class="fm-if">if a new university is added</p><p class="fm-then">It’s a new configuration on the same pipeline, not new code.</p></div>
-    <div class="fm"><p class="fm-if">if a user stops a run</p><p class="fm-then">It isn’t counted as a success or a failure in the ~95%.</p></div>
+    <div class="fm"><p class="fm-if">if a new university is added</p><p class="fm-then">It’s a new configuration on the same engine, not new code.</p></div>
+    <div class="fm"><p class="fm-if">if a user stops a run</p><p class="fm-then">It isn’t counted as a success or a failure in the ~94%.</p></div>
   </div>
 </section>
 
@@ -154,9 +155,9 @@
   <div class="card lim-l">
     <h2 id="h-next">What this page doesn’t show</h2>
     <ul>
-      <li>~95% is a run success rate, measured as successful ÷ (successful + failed), with runs a user stopped left out. It isn’t an accuracy figure.</li>
-      <li>~5 minutes is the bot’s own time per submission. It leaves out pauses where a person steps in, such as entering a one-time code.</li>
-      <li>3,400+ is the total since the first release in March 2026, not a daily figure.</li>
+      <li>~94% is a run success rate, measured as successful ÷ (successful + failed), with runs a user stopped left out. It isn’t an accuracy figure.</li>
+      <li>~5 minutes is the bot’s own time per submission. It leaves out the pauses where a person steps in: approving the final submit, or entering a one-time code.</li>
+      <li>4,300+ is the total since the first release in March 2026, not a daily figure.</li>
       <li>It’s an internal Edvoy system: no code, data, university names or screenshots are public.</li>
     </ul>
   </div>
