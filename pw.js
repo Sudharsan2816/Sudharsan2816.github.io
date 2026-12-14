@@ -196,9 +196,59 @@
       });
       if (lbl) lbl.textContent = '0' + (ci + 1) + ' / 0' + cards.length;
     }
-    sec.querySelector('[data-prev]').addEventListener('click', function () { ci = (ci + cards.length - 1) % cards.length; apply(); });
-    sec.querySelector('[data-next]').addEventListener('click', function () { ci = (ci + 1) % cards.length; apply(); });
-    list.addEventListener('keydown', function (e) { if (!WIDE.matches) return; if (e.key === 'ArrowRight') { ci = (ci + 1) % cards.length; apply(); } if (e.key === 'ArrowLeft') { ci = (ci + cards.length - 1) % cards.length; apply(); } });
+    function go(d) { ci = (ci + d + cards.length) % cards.length; apply(); }
+    sec.querySelector('[data-prev]').addEventListener('click', function () { go(-1); });
+    sec.querySelector('[data-next]').addEventListener('click', function () { go(1); });
+    list.addEventListener('keydown', function (e) { if (!WIDE.matches) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+
+    /* swipe: drag with a mouse, pen or finger. Narrow screens scroll natively instead. */
+    var pid = null, sx = 0, sy = 0, st = 0, dragging = false, moved = false;
+    list.addEventListener('pointerdown', function (e) {
+      moved = false;
+      if (!WIDE.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      pid = e.pointerId; sx = e.clientX; sy = e.clientY; st = Date.now(); dragging = false;
+    });
+    list.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pid) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!dragging) {
+        if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { pid = null; return; }
+        if (Math.abs(dx) < 8) return;
+        dragging = moved = true; list.classList.add('dragging');
+        try { list.setPointerCapture(pid); } catch (_) {}
+        if (window.getSelection) window.getSelection().removeAllRanges();
+      }
+      list.style.setProperty('--drag', Math.max(-320, Math.min(320, dx)) + 'px');
+    });
+    function release(e) {
+      if (e.pointerId !== pid) return;
+      pid = null;
+      if (!dragging) return;
+      dragging = false; list.classList.remove('dragging'); list.style.removeProperty('--drag');
+      var dx = e.clientX - sx, flick = Date.now() - st < 300 && Math.abs(dx) > 30;
+      if (e.type === 'pointerup' && (Math.abs(dx) > 70 || flick)) go(dx < 0 ? 1 : -1);
+    }
+    list.addEventListener('pointerup', release);
+    list.addEventListener('pointercancel', release);
+    list.addEventListener('dragstart', function (e) { if (WIDE.matches) e.preventDefault(); });
+    list.addEventListener('click', function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+      if (!WIDE.matches || cards[ci].contains(e.target)) return;
+      var r = cards[ci].getBoundingClientRect(); /* a peeking side card was clicked */
+      if (e.clientX < r.left) go(-1); else if (e.clientX > r.right) go(1);
+    }, true);
+
+    /* two-finger trackpad swipe: one step per gesture, momentum ignored */
+    var acc = 0, lastW = 0, locked = false;
+    list.addEventListener('wheel', function (e) {
+      if (!WIDE.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      var now = Date.now(), gap = now - lastW; lastW = now;
+      if (locked) { if (gap > 180) locked = false; else return; }
+      if (gap > 180) acc = 0;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 50) { go(acc > 0 ? 1 : -1); acc = 0; locked = true; }
+    }, { passive: false });
     onWide(apply); apply();
   }
 
